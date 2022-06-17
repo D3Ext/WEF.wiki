@@ -1,1 +1,18 @@
-Coming soon!
+# Installation
+
+It is supported in Kali Linux, Parrot OS, Ubuntu and Arch Linux.
+
+To install WEF, you can simply do it in just 3 commands:
+
+> Run as root
+```sh
+git clone https://github.com/D3Ext/WEF
+cd WEF
+bash setup.sh
+```
+
+And wait until it finishes, it prepares your system to use WEF. The installer creates a directory structure under /opt/wef, where the content and necessary files are stored to easily access them.
+
+It's totally customizable, if you want to add a custom template for the Evil Twin attack you can create a folder with the name of your template in /opt/wef/main/templates/name-of-the-template/ and adding the login page and files to it, and when you're prompted to choose one of the template that came with the framework, you can use the name that you have chosen before.
+
+*\*Your login must store the info into the file credentials.txt in the template folder\**
