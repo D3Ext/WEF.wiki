@@ -1,5 +1,3 @@
-# Installation
-
 It is supported in Kali Linux, Parrot OS, Ubuntu and Arch Linux.
 
 To install WEF, you can simply do it in just 3 commands:
