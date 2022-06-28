@@ -25,6 +25,7 @@ If you are using **Arch Linux** you also have to install some packages (of cours
 To add the `blackarch` repo you can do it easily:
 
 ```sh
+# Only if necessary
 curl -O https://blackarch.org/strap.sh
 chmod +x strap.sh
 sudo ./strap.sh
