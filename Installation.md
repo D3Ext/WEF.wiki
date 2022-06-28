@@ -1,4 +1,4 @@
-## Supported OS:
+## Supported OS
 
 It is supported in **Kali Linux**, **Parrot OS**, **Ubuntu** and **Arch Linux**.
 
