@@ -25,3 +25,11 @@ Then **WEF** prints the main attacks, you can select them by typing the number o
 
 
 *\*You have to keep in mind that the Evil Twin attack routes the internet connection from your network to the generated AP, but if you are using a Virtual Machine instead of a native OS, the fake AP won't have internet connection. It's not a problem of the framework, because the `iptables` command doesn't routes properly the connections at least your OS is native and not a VM.\**
+
+## Extra
+
+*If you are using bspwm, you can add this line to your **bspwmrc** so the **xterm** windows is always launched in floating mode* (for a prettier design)
+
+```
+bspc rule -a XTerm state=floating
+```
