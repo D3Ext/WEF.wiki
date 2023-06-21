@@ -37,6 +37,19 @@ You can select them by typing the number or typing the name of the attack (Examp
 
 Once you select an attack to perform, the tool will scan the nearby APs (if an scan haven't been performed yet) based on your configuration file (/opt/wef/wef.cnf), after that you'll be asked to choose a target AP from the AP list. ***If you are using 2.4 and 5 Ghz at the same time and you want to attack an AP which have the same name for 2.4Ghz and 5Ghz networks, don't worry because WEF will automatically detect it and you'll be able to choose between them***
 
+- Config file
+
+WEF has a configuration file in ***/opt/wef/wef.cnf*** which you can edit it for your needs and its structure is the following:
+
+```sh
+repo_dir=/path/to/repo/dir
+wef_dir=/opt/wef/
+os=Parrot
+verbose=yes             # enable or disable verbose on start. Allowed values: yes/no
+scan_type=2.4           # perform scans and attacks on 2.4Ghz, 5Ghz or both. Allowed values: 2.4/5/both
+airmon_check_kill=true  # kill active connections when the monitor mode is enabled. Allowed values: true/false
+```
+
 - Go back to menu
 
 If during any moment of the attack you want to return to the main menu you can simply type ***"back"*** and press Enter. Once you've performed the attack, it will ask you if you want to exit the tool, if you answer "n" or "no" it returns to the main menu. Nevertheless you can also type ***"exit"*** or ***"quit"*** and you'll directly exit from the tool
