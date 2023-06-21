@@ -18,6 +18,8 @@ The attacker initiates the DoS attack by flooding the target Wi-Fi network with 
 
 This isn't a wifi attack like the already mentioned ones. Especially because this technique consists of abusing the protocol itself to capture the handshakes when a legitimate device connects to the AP. It doesn't interact directly with the targeted AP since it doesn't send any request. Then the attacker could try to crack the handshake to obtain the AP password.
 
+## PMKID attack
+
 ## Pixie Dust attack
 
 It's a vulnerability found in the WPS (Wi-Fi Protected Setup) protocol. This attack takes advantage of a weakness in the generation of the public-private key pair during the authentication process. First of all the attacker finds the AP that have WPS enabled. If the AP uses weak PIN, the WPS protocol may inadvertently leak information that can be used to calculate the network's passphrase. In this attack you wouldn't have to crack anything as the password is retrieved in plain text
@@ -30,5 +32,18 @@ It's a security vulnerability that targets the WPS feature of some Wi-Fi access 
 
 This attack involves creating a fake or malicious Wi-Fi network that appears to be a legitimate network. The attacker sets up a rogue access point with the same name (SSID) and similar characteristics as the legitimate network they want to impersonate, mainly using ***hostapd***. Once the victim has connected to the malicious AP, the attacker can perform various malicious actions. They may attempt to capture sensitive information such as login credentials, inject malicious code into web pages, redirect the victim to phishing sites, or perform man-in-the-middle attacks.
 
+## WIDS Confusion attack
+
+
+
+## ChopChop attack
+
+
+
+## CaffeLatte attack
+
+
+
+## Replay attack
 
 
