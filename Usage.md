@@ -2,7 +2,7 @@
 
 The usage of **WEF** is really simple:
 
-First of all, to do this attacks you must have a network adapter that supports monitor mode.
+First of all, to do the attacks you must have a network adapter that supports monitor mode like this one:
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/adapter.jpg">
 
@@ -45,10 +45,14 @@ WEF has a configuration file in ***/opt/wef/wef.cnf*** which you can edit it for
 repo_dir=/path/to/repo/dir
 wef_dir=/opt/wef/
 os=Parrot
-verbose=yes             # enable or disable verbose on start. Allowed values: yes/no
+verbose=true            # enable or disable verbose on start. Allowed values: true/false
 scan_type=2.4           # perform scans and attacks on 2.4Ghz, 5Ghz or both. Allowed values: 2.4/5/both
 airmon_check_kill=true  # kill active connections when the monitor mode is enabled. Allowed values: true/false
 ```
+
+- Verbose
+
+If you enable the verbose you'll see the output of the different tools like ***aireplay-ng*** for Deauth attacks or ***mdk4*** for Beacon Flood attacks. You can enable it either by especifying the `--verbose` flag via CLI, with the config file setting true or false by default or executing "verbose" or "no verbose" commands from inside the tool. I recommend you to enable it by default on the config file.
 
 - Go back to menu
 
