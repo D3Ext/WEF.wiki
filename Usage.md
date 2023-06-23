@@ -64,7 +64,20 @@ While doing attacks and scans, some files are created but they're removed when y
 
 - PMKID attack
 
-It may break after some time as the project ***hcxtools*** is still in development so the tools parameters may change and it wouldn't  work. If this happens open an issue and I'll try to re-implement it
+hcxtools output is a bit confusing if you aren't familiarized with it so you should know what everything means before launching the attack, this is the legend:
+
+```
+real time display:
+ R = + AP display:     AP is in TX range or under attack
+ S = + AP display:     AUTHENTICATION KEY MANAGEMENT PSK
+ P = + AP display:     got PMKID
+ 1 = + AP display:     got EAPOL M1 (CHALLENGE)
+ 3 = + AP display:     got EAPOL M1M2M3 (AUTHORIZATION)
+ E = + CLIENT display: got EAP-START MESSAGE
+ 2 = + CLIENT display: got EAPOL M1M2 (ROGUE CHALLENGE)
+```
+
+It may break after some time as the project ***hcxtools*** is still in development so the tools parameters may change and it wouldn't  work. If this happens open an issue and I'll try to re-implement it.
 
 - Known error
 
