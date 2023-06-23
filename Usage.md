@@ -64,7 +64,7 @@ While doing attacks and scans, some files are created but they're removed when y
 
 - PMKID attack
 
-hcxtools output is a bit confusing if you aren't familiarized with it so you should know what everything means before launching the attack, this is the legend:
+hcxtools output is a bit confusing if you aren't acquainted with it so you should know what everything means before launching the attack, this is the legend:
 
 ```
 real time display:
