@@ -19,6 +19,8 @@ wef --version # View the program version
 wef -s -i wlan0 # Use the tool in spanish
 ```
 
+- Common usage
+
 Once you are inside the framework, you can use all the functions and attacks.
 
 You can type ***"help"*** and you will see a panel with different commands and their descriptions. For example: scan, inhibit, update...
@@ -86,7 +88,7 @@ It may break after some time as the project ***hcxtools*** is still in developme
 
 - VIF (Virtual Interface)
 
-If you have experimented errors during the EvilTwin attack and deauthentication isn't working that could be due to a VIF problem. During the process the physical card is divided into 2 logical cards so if your adapter doesn't supprot this it'll cause errors. If you want to read more about that read [this](https://github.com/v1s1t0r1sh3r3/airgeddon/wiki/FAQ%20&%20Troubleshooting#what-is-vif) from [airgeddon](https://github.com/v1s1t0r1sh3r3/airgeddon) tool
+If you have experimented errors during the EvilTwin attack and deauthentication isn't working that could be due to a VIF problem. During the process the physical card is divided into 2 logical cards so if your adapter doesn't supprot this it'll cause errors. If you want to read more about that read [this](https://github.com/v1s1t0r1sh3r3/airgeddon/wiki/FAQ%20&%20Troubleshooting#what-is-vif) from [airgeddon](https://github.com/v1s1t0r1sh3r3/airgeddon) tool. Anyway if you want to manually check if your network adapter supports it, execute `sudo iw list | grep "Supported interface modes" -A 8` and if you see ***"AP/VLAN"*** in output it means it allows VIF
 
 - Known error
 
