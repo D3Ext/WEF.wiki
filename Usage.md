@@ -25,6 +25,11 @@ You can type ***"help"*** and you will see a panel with different commands and t
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demo2.png">
 
+The most common usage of the tool would be:
+1. Enable monitor mode (enable command)
+2. Select attack (i.e. deauth)
+3. Select target and set attack custom values
+
 ----------
 
 - How does it works?
@@ -78,6 +83,10 @@ real time display:
 ```
 
 It may break after some time as the project ***hcxtools*** is still in development so the tools parameters may change and it wouldn't  work. If this happens open an issue and I'll try to re-implement it.
+
+- VIF (Virtual Interface)
+
+If you have experimented errors during the EvilTwin attack and deauthentication isn't working that could be due to a VIF problem. During the process the physical card is divided into 2 logical cards so if your adapter doesn't supprot this it'll cause errors. If you want to read more about that read [this](https://github.com/v1s1t0r1sh3r3/airgeddon/wiki/FAQ%20&%20Troubleshooting#what-is-vif) from [airgeddon](https://github.com/v1s1t0r1sh3r3/airgeddon) tool
 
 - Known error
 
