@@ -90,6 +90,19 @@ It may break after some time as the project ***hcxtools*** is still in developme
 
 If you have experimented errors during the EvilTwin attack and deauthentication isn't working that could be due to a VIF problem. During the process the physical card is divided into 2 logical cards so if your adapter doesn't supprot this it'll cause errors. If you want to read more about that read [this](https://github.com/v1s1t0r1sh3r3/airgeddon/wiki/FAQ%20&%20Troubleshooting#what-is-vif) from [airgeddon](https://github.com/v1s1t0r1sh3r3/airgeddon) tool. Anyway if you want to manually check if your network adapter supports it, execute `sudo iw list | grep "Supported interface modes" -A 8` and if you see ***"AP/VLAN"*** in output it means it allows VIF
 
+- Evil Twin attack
+
+The main purpose of this attack is obtaining target AP password by using a custom rogue AP. There are four types of attack depending your needs:
+
+```
+[1] Rogue AP - Captive Portal
+[2] Rogue AP - Captive Portal - DoS (recommended)
+[3] Rogue AP - Captive Portal - WiFi Enterprise
+[4] Rogue AP - Captive Portal - WiFi Enterprise - DoS
+```
+
+The second one is the most recommended, the tool asks the user some info and then it proceeds to set up all the things using ***hostapd***, ***dnsmasq***, ***lighttpd*** and ***aireplay-ng***. As the legit network is being attacked and users cannot connect to it, they'll see the fake AP with the same name and they'll connect to it and provide its password on a simple but effective fake router login
+
 - Known error
 
 *\*You have to keep in mind that the Evil Twin attack routes the internet connection from your network to the generated AP, but if you are using a Virtual Machine instead of a native OS, the fake AP won't have internet connection. It's not a problem of the framework, because the `iptables` command doesn't routes properly the connections at least your OS is native and not a VM.\**
