@@ -44,19 +44,6 @@ You can select them by typing the number or typing the name of the attack (Examp
 
 Once you select an attack to perform, the tool will scan the nearby APs (if an scan haven't been performed yet) based on your configuration file (/opt/wef/wef.cnf), after that you'll be asked to choose a target AP from the AP list. ***If you are using 2.4 and 5 Ghz at the same time and you want to attack an AP which have the same name for 2.4Ghz and 5Ghz networks, don't worry because WEF will automatically detect it and you'll be able to choose between them***
 
-- Config file
-
-WEF has a configuration file in ***/opt/wef/wef.cnf*** which you can edit it for your needs and its structure is the following:
-
-```sh
-repo_dir=/path/to/repo/dir
-wef_dir=/opt/wef/
-os=Parrot
-verbose=true            # enable or disable verbose on start. Allowed values: true/false
-scan_type=2.4           # perform scans and attacks on 2.4Ghz, 5Ghz or both. Allowed values: 2.4/5/both
-airmon_check_kill=true  # kill active connections when the monitor mode is enabled. Allowed values: true/false
-```
-
 - Verbose
 
 If you enable the verbose you'll see the output of the different tools like ***aireplay-ng*** for Deauth attacks or ***mdk4*** for Beacon Flood attacks. You can enable it either by especifying the `--verbose` flag via CLI, with the config file setting true or false by default or executing "verbose" or "no verbose" commands from inside the tool. I recommend you to enable it by default on the config file.
@@ -109,7 +96,33 @@ The second one is the most recommended, the tool asks the user some info and the
 
 ## Demo
 
+## Config file
 
+WEF has a configuration file in ***/opt/wef/wef.cnf*** which you can edit it for your needs and its structure is the following:
+
+```sh
+repo_dir=/path/to/repo/dir
+wef_dir=/opt/wef/
+os=Parrot
+verbose=true             # Allowed values: true/false
+scan_type=2.4            # Allowed values: 2.4/5/both
+scan_on_each_attack=true # Allowed values: true/false
+airmon_check_kill=true   # Allowed values: true/false
+```
+
+`repo_dir` is the path where WEF was cloned, this is used by the script so you shouldn't change it unless you know what you're doing
+
+`wef_dir` is a constant, there are all the needed files, configs, logs and captures
+
+`os` is just the OS in which it's being used
+
+`verbose` can be set either to `true` or `false`. It will enable or disable verbose every time you execute the tool. Very useful if you don't want to enable or disable verbose every time
+
+`scan_type` refers to 2.4Ghz and 5Ghz. If you set it to `2.4` it will scan APs on the first 14 channels. Otherwise if you set it to `5` it will scan on 5Ghz channels. You can also set `both` as value to scan all nearby APs
+
+`scan_on_each_attack` allows you to decide whether you want to update/refresh APs list every time you do an attack (true) or if you want to scan APs one time and reuse them (false).
+
+`airmon_check_kill` the script asks you to kill or not active connections with `airmon-ng check kill` which can be useful in headless systems. Set it to true if you want to kill them or false to not to do it
 
 ## Extra
 
