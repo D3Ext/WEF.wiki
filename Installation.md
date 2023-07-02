@@ -1,4 +1,4 @@
-## Supported OS
+## How to install
 
 It is supported and tested in **Kali Linux**, **Parrot OS** and **Arch Linux**.
 
