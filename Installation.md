@@ -16,6 +16,8 @@ bash setup.sh
 git clone https://github.com/D3Ext/WEF && cd WEF && bash setup.sh
 ```
 
+<img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/installation.png">
+
 Once you have executed the `setup.sh` wait until it finishes, it prepares your system to use WEF. The installer creates a directory structure under `/opt/wef/`, where the content and necessary files are stored to easily access them. The structure it follows is this:
 
 ```
