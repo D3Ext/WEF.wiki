@@ -65,8 +65,6 @@ If you enable the verbose you'll see the output of the different tools like ***a
 
 If during any moment of the attack you want to return to the main menu you can simply type ***"back"*** and press **Enter**. Once you've performed the attack, it will ask you if you want to exit the tool, if you answer "n" or "no" it returns to the main menu. Nevertheless you can also type ***"exit"*** or ***"quit"*** and you'll directly exit from the tool
 
-<img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/back-to-menu.png">
-
 &nbsp;
 
 - ***Temporal files***
@@ -161,10 +159,3 @@ airmon_check_kill=true   # Allowed values: true/false
 
 `airmon_check_kill` the script asks you to kill or not active connections with `airmon-ng check kill` which can be useful in headless systems. Set it to true if you want to kill them or false to not to do it
 
-## Extra
-
-*If you are using bspwm, you can add this line to your **bspwmrc** so the **xterm** windows is always launched in floating mode* (for a prettier design)
-
-```
-bspc rule -a XTerm state=floating
-```
