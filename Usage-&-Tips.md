@@ -148,7 +148,7 @@ Afer this I select the second option, the deauthentication attack, by typing "2"
 
 &nbsp;
 
-Now a little resume with attack info appears and waits until I press Enter, then the attack starts.
+Now a little resume with attack info appears and waits until I press Enter, then the attack starts. You can stop the attack anytime you want by pressing Ctrl + C
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demo3.png">
 
@@ -178,10 +178,12 @@ WEF has a configuration file in ***/opt/wef/wef.cnf*** which you can edit it for
 repo_dir=/path/to/repo/dir
 wef_dir=/opt/wef/
 os=Parrot
-verbose=true             # Allowed values: true/false
-scan_type=2.4            # Allowed values: 2.4/5/both
-scan_on_each_attack=true # Allowed values: true/false
-airmon_check_kill=true   # Allowed values: true/false
+lang=en                   # Allowed values: true/false
+use_colors=true           # Allowed values: true/false
+verbose=true              # Allowed values: true/false
+scan_type=2.4             # Allowed values: 2.4/5/both
+scan_on_each_attack=true  # Allowed values: true/false
+airmon_check_kill=true    # Allowed values: true/false
 ```
 
 `repo_dir` is the path where WEF was cloned, this is used by the script so you shouldn't change it unless you know what you're doing
@@ -189,6 +191,10 @@ airmon_check_kill=true   # Allowed values: true/false
 `wef_dir` is a constant, there are all the needed files, configs, logs and captures
 
 `os` is just the OS in which it's being used
+
+`lang` is used to alternate between english and spanish by default, no need to especify `-s` parameter
+
+`use_colors` can be used to disable colors on output
 
 `verbose` can be set either to `true` or `false`. It will enable or disable verbose every time you execute the tool. Very useful if you don't want to enable or disable verbose every time
 
