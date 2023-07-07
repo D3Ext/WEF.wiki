@@ -37,7 +37,26 @@ The most common usage order of the tool would be:
 3. Select target and set attack custom values
 4. Launch attack and see results
 
-***
+&nbsp;
+
+- ***Panel***
+
+The attacks panel is divided in 5 parts based on type of attack to perform or AP security:
+
+```
+------DoS attacks--------       ------WEP attacks---------      -----Rogue AP attacks----
+[1] Deauthentication attack	[8]  Replay attack		[13] EvilTwin attack
+[2] WIDS Confusion attack	[9]  ChopChop attack
+[3] Auth DoS attack		[10] CaffeLatte attack
+[4] Beacon Flood attack
+[5] Michael Exploitation attack
+
+------WPS attacks--------       ------Handshake attacks---
+[6] Pixie Dust attack		[11] WPA capture attack
+[7] Null Pin attack		[12] PMKID attack
+```
+
+&nbsp;
 
 - ***How does it works?***
 
@@ -87,6 +106,12 @@ Attack duration: <duration>
 AP channel: <channel>
 ---------------------------------
 ```
+
+&nbsp;
+
+- ***Deauth attack***
+
+This is one of the most important attacks and can be used to ***kick off devices from an access point without being connected to it***. The script will ask you to deauth one client or all of them (FF:FF:FF:FF:FF:FF). You can also choose if you want to capture handshakes of deauthenticated devices (this will open an airodump-ng window). Furthermore when the scripts asks you for the packets to send, ***you can set them to 0*** and it will run ***until you press Ctrl+C***
 
 &nbsp;
 
