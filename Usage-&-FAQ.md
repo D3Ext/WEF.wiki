@@ -163,13 +163,13 @@ sudo wef -i wlan0
 
 Then I type "enable" to enable monitor mode which is required to perform all attacks
 
-<img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demox.png">
+<img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demo.png">
 
 &nbsp;
 
 Afer this I select the second option, the deauthentication attack, by typing "1". It automatically proceeds to scan nearby APs, as I have set in my config file it only scans on 2.4Ghz. Then I select my target and set the different attack options: deauth all clients (FF:FF:FF:FF:FF:FF), don't capture handshakes and send 15 deauth frames
 
-<img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demox.png">
+<img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demo2.png">
 
 &nbsp;
 
