@@ -136,7 +136,7 @@ It may break after some time as the project ***hcxtools*** is still in developme
 
 - ***VIF (Virtual Interface)***
 
-If you have experimented errors during the EvilTwin attack and deauthentication isn't working that could be due to a VIF problem. During the process the physical card is divided into 2 logical cards so if your adapter doesn't supprot this it'll cause errors. If you want to read more about that read [this](https://github.com/v1s1t0r1sh3r3/airgeddon/wiki/FAQ%20&%20Troubleshooting#what-is-vif) from [airgeddon](https://github.com/v1s1t0r1sh3r3/airgeddon) tool. Anyway if you want to manually check if your network adapter supports it, execute `sudo iw list | grep "Supported interface modes" -A 8` and if you see ***"AP/VLAN"*** in output it means it allows VIF
+If you have experimented errors during the EvilTwin attack and deauthentication isn't working that could be due to a VIF problem. During the process the physical card is divided into 2 logical cards so if your adapter doesn't support this, it will cause errors. If you want to read more about that read [this](https://github.com/v1s1t0r1sh3r3/airgeddon/wiki/FAQ%20&%20Troubleshooting#what-is-vif) from [airgeddon](https://github.com/v1s1t0r1sh3r3/airgeddon) tool. Anyway if you want to manually check if your network adapter supports it, execute `sudo iw list | grep "Supported interface modes" -A 8` and if you see ***"AP/VLAN"*** in output it means it allows VIF
 
 &nbsp;
 
@@ -167,7 +167,7 @@ Then I type "enable" to enable monitor mode which is required to perform all att
 
 &nbsp;
 
-Afer this I select the second option, the deauthentication attack, by typing "2". It automatically proceeds to scan nearby APs, as I have set in my config file it only scans on 2.4Ghz. Then I select my target and set the different attack options: deauth all clients (FF:FF:FF:FF:FF:FF), don't capture handshakes and send 15 deauth frames
+Afer this I select the second option, the deauthentication attack, by typing "1". It automatically proceeds to scan nearby APs, as I have set in my config file it only scans on 2.4Ghz. Then I select my target and set the different attack options: deauth all clients (FF:FF:FF:FF:FF:FF), don't capture handshakes and send 15 deauth frames
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demox.png">
 
