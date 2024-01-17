@@ -1,41 +1,47 @@
+## Compatiblity
+
+WEF has been officialy tested on a bunch of Linux distros and it should work on any of them. ***It does not work on WSL (Windows Subsystem for Linux) and has not been not tested on Mac OS!***. This tool is only developed for Linux
+
+- Kali Linux
+- Parrot OS
+- Arch Linux
+- Manjaro
+- Ubuntu
+- Fedora
+- CentOS
+
 ## How to install
 
-It is supported and tested in **Kali Linux**, **Parrot OS** and **Arch Linux**.
-
-To install **WEF**, you can simply do it in 3 commands:
+It is installed the very first time you execute the script:
 
 > Run as root
 ```sh
 git clone https://github.com/D3Ext/WEF
 cd WEF
-bash setup.sh
+bash wef
 ```
 
-> One-liner
-```sh
-git clone https://github.com/D3Ext/WEF && cd WEF && bash setup.sh
-```
+It creates the appropiate directories, copies the captive portal templates, copies wordlists used for cracking purposes and creates a valid config file (`/opt/wef/wef.cnf`)
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/installation.png">
 
-Once you have executed the `setup.sh` wait until it finishes, it prepares your system to use WEF. The installer creates a directory structure under `/opt/wef/`, where the content and necessary files are stored to easily access them. The structure it follows is this:
+Anyway, you should install certain requirements in order to work, the tool will warn you in case they are not installed yet (check [Requirements](https://github.com/D3Ext/WEF/wiki/Requirements))
+
+## Directory structure
+
+The installation creates a directory structure under `/opt/wef/`, where the content and necessary files are stored to easily access them. The structure it follows is this:
 
 ```
-/opt/wef/:
+/opt/wef/
   cache/
   main/
       captures/
       captive-portals/
       logs/
+      graphs/
       wordlists/
 ```
 
-## Arch Linux requirements
+Do not edit any file unless you know what you are exactly doing
 
-If you are using ***Arch Linux*** (or any other Arch based distro) you also have to install some packages (of course you need to have the `blackarch` repository installed):
 
-To install necessary packages:
-
-```sh
-pacman -S base-devel libnl openssl ethtool util-linux zlib libpcap sqlite pcre hwloc cmocka net-tools wpa_supplicant tcpdump screen iw usbutils pciutils
-```

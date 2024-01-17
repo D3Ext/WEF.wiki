@@ -1,121 +1,67 @@
 ## How to use WEF
 
-The usage of **WEF** is really simple:
+First of all, to perform the attacks you must have a network adapter that supports monitor mode, check [airgeddon's Wiki](https://github.com/v1s1t0r1sh3r3/airgeddon/wiki/Cards%20and%20Chipsets) for more info about this
 
-First of all, to do the attacks you must have a network adapter that supports monitor mode like this one:
-
-<img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/adapter.jpg">
-
-&nbsp;
-
-Then execute it from CLI:
-
-> Run as root
+> Run as root (interface should be in managed mode)
 ```sh
-wef -h # Access the help panel
-wef -i wlan0 # Especify the interface (not in monitor mode)
-wef --interface wlan0 # Other way of especifying the interface
-wef --version # View the program version
-wef -s -i wlan0 # Use the tool in spanish
+wef -i wlan0
 ```
 
-&nbsp;
-
-- ***Common usage***
+## Common usage
 
 Once you are inside the framework, you can use all the functions and attacks.
 
-You can type ***"help"*** and you will see a panel with different commands and their descriptions. For example: scan, inhibit, update...
+You can type ***"help"*** in order to display a panel with different commands and their descriptions.
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/help-panel.png">
-
-&nbsp;
 
 The most common usage order of the tool would be:
 1. Enable monitor mode (enable command)
 2. Select attack (i.e. deauth)
-3. Select target and set attack custom values
+3. Select target and set attack parameters
 4. Launch attack and see results
 
-&nbsp;
+## How does it work?
 
-- ***Panel***
+At the start of the program, **WEF** does some checks and prints info (MAC address, name and current interface mode and frecuencies band). And at the exit of the program it checks the monitor mode and reconfigures it, so you don't have to worry about enabling of disabling the monitor mode, WEF does it for you.
 
-The attacks panel is divided in 5 parts based on type of attack to perform or AP security:
-
-```
-------DoS attacks--------       ------WEP attacks---------      -----Rogue AP attacks----
-[1] Deauthentication attack	[8]  Replay attack		[13] EvilTwin attack
-[2] WIDS Confusion attack	[9]  ChopChop attack
-[3] Auth DoS attack		[10] CaffeLatte attack
-[4] Beacon Flood attack
-[5] Michael Exploitation attack
-
-------WPS attacks--------       ------Handshake attacks---
-[6] Pixie Dust attack		[11] WPA capture attack
-[7] Null Pin attack		[12] PMKID attack
-```
-
-&nbsp;
-
-- ***How does it works?***
-
-At the start of the program, **WEF** does some checks and prints info (MAC address, name and current interface mode). And at the exit of the program it checks the monitor mode and reconfigures it, so you don't have to worry about enabling of disabling the monitor mode in your interface, WEF does it for you.
-
-You can select them by typing the number or typing the name of the attack (Example: deauthentication, pmkid, evil twin...) To do the attacks you need to put the interface in monitor mode by typing ***"enable"***, anyway the script detects the current mode so if you don't have started it yet, you'll be notified.
+You can select the different attacks by typing the number or typing the name of the attack. To perform the attacks you need to put the interface in monitor mode by typing ***"enable"***, anyway the script detects the current mode so if you have not started it yet, you'll be notified.
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/enable-mon.png">
 
-&nbsp;
+## 2.4 GHz and 5 GHz
 
-- ***2.4Ghz and 5Ghz***
+WEF is fully compatible with 2 GHz and 5 GHz. Once you select an attack to perform, the tool will scan the nearby APs based on your configuration file (/opt/wef/wef.cnf), especifically based on the `frequency_band` value which accepts as value `2.4` for 2.4 GHz, `5` for 5 GHz and `auto` to detect the frequencies your network adapter supports (recommended)
 
-Once you select an attack to perform, the tool will scan the nearby APs (if an scan haven't been performed yet) based on your configuration file (/opt/wef/wef.cnf), after that you'll be asked to choose a target AP from the AP list. ***If you are using 2.4 and 5 Ghz at the same time and you want to attack an AP which have the same name for 2.4Ghz and 5Ghz networks, don't worry because WEF will automatically detect it and you'll be able to choose between them***
+## Verbose
 
-&nbsp;
+If you enable the verbose (already enabled by default) you will see the output of the different tools like ***aireplay-ng*** or ***mdk4***. It is better to have it enabled to know what is happening in each exact moment. You can configure it by editing config file and setting `verbose` to `true` or `false`
 
-- ***Verbose***
+## Going back to menu
 
-If you enable the verbose you'll see the output of the different tools like ***aireplay-ng*** for Deauth attacks or ***mdk4*** for Beacon Flood attacks. You can enable it either by especifying the `--verbose` flag via CLI, with the config file setting true or false by default or executing "verbose" or "no verbose" commands from inside the tool. I recommend you to enable it by default on the config file.
+If you choose the wrong attack or you just want to go back to the main menu you can simply type ***"back"*** and press [Enter]. If the attack is running press Ctrl+C and it will ask to you to exit the tool, type "n" or "no" and the attack will stop and return you to the menu.
 
-&nbsp;
+## Temporal files
 
-- ***Go back to menu***
+While doing attacks and scans, some files are created. However, they are removed when you exit the tool except files stored on `/opt/wef/cache` as they may be useful after using the tool (anyway they are deleted when the tools is executed again) so you don't have to worry about them. Only the files generated by ***airodump-ng*** (when capturing WPA handshakes) and ***hcxdumptool*** (when capturing PMKID handshakes) are saved under ***/opt/wef/main/captures/\<target-AP-name\>/*** for later handshake cracking or using them on other tools like wireshark or kismet.
 
-If you choose the wrong attack or you just want to go back to the main menu you can simply type ***"back"*** and press **Enter**. If the attack is running press Ctrl+C and it will ask to you to exit the tool, type "n" or "no" and the attack will stop. Once the attack has finished, it will ask you to exit the tool or to return to main menu.
+## Logs
 
-&nbsp;
-
-- ***Temporal files***
-
-While doing attacks and scans, some files are created but they're removed when you exit the tool so you don't have to worry about them. Only the files generated by ***airodump-ng*** (when capturing WPA handshakes) and ***hcxdumptool*** (when capturing PMKID handshakes) are saved under ***/opt/wef/main/captures/\<target-AP-name\>/*** for later handshake cracking or using them on other tools like wireshark or kismet. 
-
-&nbsp;
-
-- ***Logs***
-
-Also some logs are created with attack info like the AP channel, ESSID, BSSID, duration... anyway it's just done user side you don't have to worry about your attacks privacy. Its structure is the following:
+Also some logs are created with attack info like the AP channel, ESSID, BSSID, attack duration and date. Nevertheless, ***it is just done user side you don't have to worry about your attacks privacy***. Its structure is the following:
 
 ```
-[WEF] WiFi Exploitation Framework
+[WEF] Wi-Fi Exploitation Framework
 ---------------------------------
 Attack date: <day> <month> <year> <h:m:s>
 Attack type: <attack type> (i.e. deauthentication)
-Target Access Point: <ap-name>
+Target access point: <ap-name>
+BSSID: <bssid>
 Attack duration: <duration>
 AP channel: <channel>
 ---------------------------------
 ```
 
-&nbsp;
-
-- ***Deauth attack***
-
-This is one of the most important attacks and can be used to ***kick off devices from an access point without being connected to it***. The script will ask you to deauth one client or all of them (FF:FF:FF:FF:FF:FF). You can also choose if you want to capture handshakes of deauthenticated devices (this will open an airodump-ng window). Furthermore when the scripts asks you for the packets to send, ***you can set them to 0*** and it will run ***until you press Ctrl+C***
-
-&nbsp;
-
-- ***PMKID attack***
+## PMKID attack
 
 hcxtools output is a bit confusing if you aren't acquainted with it so you should know what everything means before launching the attack, this is the legend:
 
@@ -130,102 +76,29 @@ real time display:
  2 = + CLIENT display: got EAPOL M1M2 (ROGUE CHALLENGE)
 ```
 
-It may break after some time as the project ***hcxtools*** is still in development so the tools parameters may change and it wouldn't  work. If this happens open an issue and I'll try to re-implement it.
+This attack may break and not work after some time as the project ***hcxtools*** is still in continuous development and the tools parameters may change leading to potential errors. If this happens open an issue and I will try to re-implement it as soon as possible.
 
-&nbsp;
+## VIF (Virtual Interface)
 
-- ***VIF (Virtual Interface)***
+If you have experimented errors during the EvilTwin attack, and deauthentication is not working that could be due to a VIF problem. During the EvilTwin, the physical card is divided into 2 logical cards so if your adapter does not support this, it will cause errors. If you want to read more about that read [this](https://github.com/v1s1t0r1sh3r3/airgeddon/wiki/FAQ%20&%20Troubleshooting#what-is-vif) from [airgeddon's Wiki](https://github.com/v1s1t0r1sh3r3/airgeddon). Anyway if you want to manually check if your network adapter supports it, execute `sudo iw list | grep "Supported interface modes" -A 8` and if you see ***"AP/VLAN"*** in output it means your network adapter allows VIF.
 
-If you have experimented errors during the EvilTwin attack and deauthentication isn't working that could be due to a VIF problem. During the process the physical card is divided into 2 logical cards so if your adapter doesn't support this, it will cause errors. If you want to read more about that read [this](https://github.com/v1s1t0r1sh3r3/airgeddon/wiki/FAQ%20&%20Troubleshooting#what-is-vif) from [airgeddon](https://github.com/v1s1t0r1sh3r3/airgeddon) tool. Anyway if you want to manually check if your network adapter supports it, execute `sudo iw list | grep "Supported interface modes" -A 8` and if you see ***"AP/VLAN"*** in output it means it allows VIF
+## Evil Twin attack
 
-&nbsp;
-
-- ***Evil Twin attack***
-
-The main purpose of this attack is obtaining target AP password by using a rogue AP. There are two types of attack depending your needs:
+The main purpose of this attack is obtaining the password of the target AP by using a rogue AP.
 
 ```
-[1] Rogue AP - Captive Portal
-[2] Rogue AP - Captive Portal - DoS (recommended)
+[1] Rogue AP + Captive Portal
+[2] Rogue AP + Captive Portal + DoS
+[3] Rogue AP + Captive Portal + Wi-Fi Enterprise
+[4] Rogue AP + Captive Portal + Wi-Fi Enterprise + DoS
 ```
 
-The second one is the most recommended, the tool asks the user some info and then it proceeds to set up all the things using ***hostapd***, ***dnsmasq***, ***lighttpd*** and ***aireplay-ng***. As the legit network is being attacked and users cannot connect to it, they'll see the fake AP with the same name and they'll connect to it and provide its password on a simple but effective fake router login. Captive portal templates taken from [airgeddon](https://github.com/v1s1t0r1sh3r3/airgeddon) so all credits to v1s1t0r1sh3r3
+The second one is the most recommended to deploy as it is faster, but also noiser since it deauthenticates connected devices. The tool asks the user some info and then it proceeds to set up all the things using ***hostapd***, ***dnsmasq***, ***lighttpd*** and ***aireplay-ng***. As the legit network is being attacked and users cannot connect to it, they will see the fake AP with the same name (even same BSSID if you configure that option) and they will connect to it and provide its password on a simple but effective fake router login. Captive portal templates taken from [airgeddon](https://github.com/v1s1t0r1sh3r3/airgeddon) so all credits to v1s1t0r1sh3r3 and his awesome project.
+
+## Custom captive portals
 
 If you want to set up an Evil Twin attack with a custom site template (i.e. google login) take one of your choice from a repo like [this](https://github.com/kleo/evilportals) or [this](https://github.com/FluxionNetwork/fluxion/tree/master/attacks/Captive%20Portal/sites) and use the required config files you have in `lib/`, simply edit them to fit your needs and it should work for you.
 
-## Demo
+***Still not implemented***
 
-First of all I start the tool, in my case the network interface is called ***wlan0*** so I execute:
-
-```sh
-sudo wef -i wlan0
-```
-
-Then I type "enable" to enable monitor mode which is required to perform all attacks
-
-<img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demo.png">
-
-&nbsp;
-
-Afer this I select the second option, the deauthentication attack, by typing "1". It automatically proceeds to scan nearby APs, as I have set in my config file it only scans on 2.4Ghz. Then I select my target and set the different attack options: deauth all clients (FF:FF:FF:FF:FF:FF), don't capture handshakes and send 15 deauth frames
-
-<img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demo2.png">
-
-&nbsp;
-
-Now a little resume with attack info appears and waits until I press Enter, then the attack starts. You can stop the attack anytime you want by pressing Ctrl + C
-
-<img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demo3.png">
-
-&nbsp;
-
-Once it has finished, a simple log to help you keeping track of your attacks is stored as /opt/wef/main/logs/<ap-name>.log
-
-If you want you can also change your MAC address (macchanger) by typing "mac" before doing any attack
-
-<img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demo4.png">
-
-&nbsp;
-
-Here you can see some other commands
-
-<img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demo5.png">
-
-&nbsp;
-
-This covers main usage of the tool
-
-## Config file
-
-WEF has a configuration file in ***/opt/wef/wef.cnf*** which you can edit it for your needs and its structure is the following:
-
-```sh
-repo_dir=/path/to/repo/dir
-wef_dir=/opt/wef/
-os=Parrot
-lang=en                   # Allowed values: true/false
-use_colors=true           # Allowed values: true/false
-verbose=true              # Allowed values: true/false
-scan_type=2.4             # Allowed values: 2.4/5/both
-scan_on_each_attack=true  # Allowed values: true/false
-airmon_check_kill=true    # Allowed values: true/false
-```
-
-`repo_dir` is the path where WEF was cloned, this is used by the script so you shouldn't change it unless you know what you're doing
-
-`wef_dir` is a constant, there are all the needed files, configs, logs and captures
-
-`os` is just the OS in which it's being used
-
-`lang` is used to alternate between english and spanish by default, no need to especify `-s` parameter
-
-`use_colors` can be used to disable colors on output
-
-`verbose` can be set either to `true` or `false`. It will enable or disable verbose every time you execute the tool. Very useful if you don't want to enable or disable verbose every time
-
-`scan_type` refers to 2.4Ghz and 5Ghz. If you set it to `2.4` it will scan APs on the first 14 channels. Otherwise if you set it to `5` it will scan on 5Ghz channels. You can also set `both` as value to scan all nearby APs
-
-`scan_on_each_attack` allows you to decide whether you want to update/refresh APs list every time you do an attack (true) or if you want to scan APs one time and reuse them (false).
-
-`airmon_check_kill` the script asks you to kill or not active connections with `airmon-ng check kill` which can be useful in headless systems. Set it to true if you want to kill them or false to not to do it
 

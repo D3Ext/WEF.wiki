@@ -1,12 +1,10 @@
-## How to uninstall
-
-If you want to uninstall WEF from your system, all what you have to do is executing the `uninstaller.sh` script which cames with the repository and it's located in `/opt/wef/uninstaller.sh`
+If you want to uninstall WEF from your system, all you have to do is executing one command
 
 ```sh
-sudo /opt/wef/uninstaller.sh
+sudo rm -rf /opt/wef \
+    /usr/bin/wef
 ```
 
-It will remove the main script from path and will also remove all files and directories the script uses.
+This will remove the main script from path and will also remove all files and directories the script uses (under /opt/wef/).
 
-<img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/uninstallation.png">
 
