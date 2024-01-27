@@ -19,7 +19,7 @@
 | curl | curl |
 | ps | procps/procps-ng |
 
-Also be aware that some tools may not be available for your package manager so you will have to install them manually.
+Also be aware that some tools may not be available for your package manager so you will have to install them manually (luckily most of them are available).
 
 > Using apt
 ```sh
@@ -38,7 +38,7 @@ dnf install iproute iw macchanger aircrack-ng xterm gawk sed jq pciutils util-li
 
 ## Optional requirements
 
-There also are some other tools the script needs to perform most complex operations like Evil Twin attacks
+There also are some other tools the script needs to perform most complex operations like Evil Twin attacks.
 
 | Command | Package name |
 | ------- | ------------ |
@@ -49,6 +49,7 @@ There also are some other tools the script needs to perform most complex operati
 | hcxhashtool | hcxtools |
 | hcxdumptool | hcxdumptool |
 | reaver | reaver |
+| pixiewps | pixiewps |
 | wash | reaver |
 | airgraph-ng | aircrack-ng |
 | hostapd | hostapd |
@@ -56,21 +57,21 @@ There also are some other tools the script needs to perform most complex operati
 | dnsmasq | dnsmasq |
 | lighttpd | lighttpd |
 
-Also be aware that some tools may not be available for your package manager so you will have to install them manually.
+Also be aware that some tools may not be available for your package manager so you will have to install them manually (luckily most of them are available).
 
 > Using apt
 ```sh
-apt install john hashcat hcxtools hcxdumptool reaver hostapd hostapd-wpe dnsmasq lighttpd
+apt install john hashcat hcxtools hcxdumptool reaver pixiewps hostapd hostapd-wpe dnsmasq lighttpd
 ```
 
 > Using pacman
 ```sh
-pacman -S john hashcat hcxtools hcxdumptool reaver hostapd hostapd-wpe dnsmasq lighttpd
+pacman -S john hashcat hcxtools hcxdumptool reaver pixiewps hostapd hostapd-wpe dnsmasq lighttpd
 ```
 
 > Using dnf
 ```sh
-dnf install john hashcat hcxtools hcxdumptool reaver hostapd hostapd-wpe dnsmasq lighttpd
+dnf install john hashcat hcxtools hcxdumptool reaver pixiewps hostapd hostapd-wpe dnsmasq lighttpd
 ```
 
 
