@@ -20,7 +20,7 @@ The attacker initiates the DoS attack by flooding the target Wi-Fi network with 
 
 This attack ***overwhelms the network with a high volume of malicious beacon frames***, disrupting its normal operation. Beacon frames are part of the 802.11 Wi-Fi protocol and are used by access points to announce their presence and provide network information to nearby devices.
 The attacker initiates the attack by continuously transmitting a high volume of malicious beacon frames into the target area.
-The target network and nearby devices receive the flood of malicious beacon frames, causing congestion and resource exhaustion. The excessive number of beacons can overload the Wi-Fi chipset of devices, leading to performance degradation and potential disconnections. However it rarely works
+The target network and nearby devices receive the flood of malicious beacon frames, causing congestion and resource exhaustion. The excessive number of beacons can overload the Wi-Fi chipset of devices, leading to performance degradation and potential disconnections. However it rarely works.
 
 ## TKIP attack (Michael Shutdown Exploitation)
 
@@ -30,7 +30,7 @@ There is no too much info about this attack, the tool itself says "Can shut down
 
 ## Pixie Dust attack
 
-It's a vulnerability found in the WPS (Wi-Fi Protected Setup) protocol. This attack takes advantage of a weakness in the generation of the public-private key pair during the authentication process. First of all the attacker finds the AP that have WPS enabled. If the AP uses weak PIN, the WPS protocol may inadvertently leak information that can be used to calculate the network's passphrase. In this attack you wouldn't have to crack anything as the password is retrieved in plain text
+It's a vulnerability found in the WPS (Wi-Fi Protected Setup) protocol. This attack takes advantage of a weakness in the generation of the public-private key pair during the authentication process. First of all the attacker finds the AP that have WPS enabled. If the AP uses weak PIN, the WPS protocol may inadvertently leak information that can be used to calculate the network's passphrase. In this attack you wouldn't have to crack anything as the password is retrieved in plain text.
 
 ## Null PIN attack
 
@@ -45,7 +45,7 @@ Since there are only 10^8 (100 million) possible combinations (00000000 to 99999
 
 ## ARP Replay attack
 
-The WEP ARP Replay attack takes advantage of the weaknesses in WEP's key management. In WEP-protected networks, the shared key is used for both encryption and integrity checks. The attacker intercepts an ARP request and response exchange between two legitimate devices on the network. These ARP packets are typically unencrypted. The attacker then replays the captured ARP request and response packets back onto the network. Since WEP uses a stream cipher for encryption, if the attacker replays the exact same packets, the encryption key is reused. The reuse of the WEP key due to the replayed ARP packets and the limited IV space makes it easier for an attacker to crack the encryption key. With enough captured packets and the corresponding IVs, the attacker can determine the WEP key using tools like Aircrack-ng
+The WEP ARP Replay attack takes advantage of the weaknesses in WEP's key management. In WEP-protected networks, the shared key is used for both encryption and integrity checks. The attacker intercepts an ARP request and response exchange between two legitimate devices on the network. These ARP packets are typically unencrypted. The attacker then replays the captured ARP request and response packets back onto the network. Since WEP uses a stream cipher for encryption, if the attacker replays the exact same packets, the encryption key is reused. The reuse of the WEP key due to the replayed ARP packets and the limited IV space makes it easier for an attacker to crack the encryption key. With enough captured packets and the corresponding IVs, the attacker can determine the WEP key using tools like Aircrack-ng.
 
 ## HIRTE attack
 
@@ -65,11 +65,11 @@ The attacker may send forged authentication packets that mimic the structure of 
 
 ## WPA/WPA2 handshake capture attack
 
-This isn't a wifi attack like the already mentioned ones. Especially because this technique consists of abusing the protocol itself to capture the handshakes when a legitimate device connects to the AP. It doesn't interact directly with the targeted AP since it doesn't send any request. Then the attacker could try to crack the handshake using multiple tools like ***hashcat***, ***john*** or ***aircrack-ng*** to obtain the AP password.
+This isn't a wifi attack like the already mentioned ones. Especially because this technique consists of abusing the protocol itself to capture the handshakes when a legitimate device connects to the AP. It doesn't interact directly with the targeted AP since it doesn't send any request. Then the attacker could try to crack the handshake using multiple tools like ***hashcat***, ***john*** or ***aircrack-ng*** to obtain the AP password. This technique is usually combined with the deauthentication attack in order to force a device to send a handshake.
 
 ## PMKID attack
 
-It's similar to the previous attack but it has some advantages. In this case the attacker ***doesn't need to wait until a legitimate client connects to the AP to generate a handshake***, because the PMKID handshake can be captured by the attackers without interacting with the clients. The PMKID handshake is captured with ***hcxdumptool*** and cracked later with ***hashcat***. Another advantage is that the handshake is smaller than a common WPA handshake so it could take you less time to crack it. It's currently one of the most effective attacks
+It's similar to the previous attack but it has some advantages. In this case the attacker ***doesn't need to wait until a legitimate client connects to the AP to generate a handshake***, because the PMKID handshake can be captured by the attackers without interacting with the clients. The PMKID handshake is captured with ***hcxdumptool*** and cracked later with ***hashcat***. Another advantage is that the handshake is smaller than a common WPA handshake so it could take you less time to crack it. It's currently one of the most effective attacks.
 
 # Rogue AP attacks
 

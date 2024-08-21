@@ -14,19 +14,19 @@ Then I type "enable" to enable monitor mode which is required to perform all att
 
 &nbsp;
 
-Afer this I select the the deauthentication attack, by typing "1". It automatically proceeds to scan nearby APs on 2.4 GHz and 5 GHz as I have set in my config file `frequency_band=auto` so it detects the supported bands. Then I select my target and set the different attack options: deauth all clients (FF:FF:FF:FF:FF:FF), capture WPA/WPA2 handshakes and send 15 deauth frames
+After this I select the the deauthentication attack, by typing "1". It automatically proceeds to scan nearby APs on 2.4 GHz and 5 GHz as I have set it in my config file to do so (`frequency_band=auto`) so it automatically detects supported bands. Then I select my target and set the different attack options: deauth all clients (FF:FF:FF:FF:FF:FF), capture WPA/WPA2 handshakes and send 15 deauth frames
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demo2.png">
 
 &nbsp;
 
-Now a little resume with attack info appears and waits until I press [Enter], then the attack starts. You can stop the attack anytime you want by pressing Ctrl+C
+Now a little resume with attack info appears and waits until [Enter] is pressed, then the attack starts. You can stop the attack anytime you want by pressing Ctrl+C
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demo3.png">
 
 &nbsp;
 
-Once it has finished, a simple log to help you keeping track of your attacks is stored as /opt/wef/main/logs/\<ap-name\>.log
+Once it has finished, a simple log to help you keeping track of your attacks is stored as /usr/share/wef/main/logs/\<ap-name\>.log
 
 If you want you can also change your MAC address (macchanger) by typing "mac" before doing any attack
 
@@ -40,7 +40,7 @@ Here you can see some other commands
 
 ## Performing an EvilTwin attack
 
-We start by selecting the 15 option, we scan the APs and the select our target
+We start by selecting the 16 option, we scan nearby APs and select our target
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/evil-twin.png">
 
@@ -58,7 +58,7 @@ Then, four windows are open with the different tools used to create the rogue AP
 
 &nbsp;
 
-And finally when someone introduces a passwords, it is shown on the bottom right window as you can see here
+And finally when someone introduces a password, it is shown on the bottom right window as you can see here
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/evil-twin4.png">
 

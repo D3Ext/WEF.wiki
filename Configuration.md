@@ -1,8 +1,8 @@
-This tool has a configuration file in ***/opt/wef/wef.cnf*** which you can edit for your needs, this is the example conf:
+This tool has a configuration file in ***/usr/share/wef/wef.cnf*** which you can edit for your needs, this is the example conf:
 
 ```
 # This is default config file
-# This file must be saved as /opt/wef/wef.cnf
+# This file must be saved as /usr/share/wef/wef.cnf
 # Then you can edit it to make it much more flexible and to adapt to your requirements
 
 # Default lenguage to use. Values: en, es
@@ -49,7 +49,7 @@ create_graph=false
 
 `airmon_check_kill` allows you to kill or not active connections with `airmon-ng check kill` which can be useful in headless systems. Set it to true if you want to kill them or false to not to do it (recommended for headless)
 
-`create_graph` is used to create graphs in .png format of AP-stations relationships using airgraph-ng of each APs scan. They are stored under `/opt/wef/main/graphs/`
+`create_graph` is used to create graphs in .png format of AP-stations relationships using airgraph-ng of each APs scan. They are stored under `/usr/share/wef/main/graphs/`
 
 
 

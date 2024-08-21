@@ -21,7 +21,7 @@ cd WEF
 bash wef
 ```
 
-It creates the appropiate directories, copies the captive portal templates, copies wordlists used for cracking purposes and creates a valid config file (`/opt/wef/wef.cnf`)
+It creates the appropiate directories, copies the captive portal templates, copies wordlists used for cracking purposes and creates a valid config file (`/usr/share/wef/wef.cnf`)
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/installation.png">
 
@@ -29,10 +29,10 @@ Anyway, you should install certain requirements in order to work, the tool will 
 
 ## Directory structure
 
-The installation creates a directory structure under `/opt/wef/`, where the content and necessary files are stored to easily access them. The structure it follows is this:
+The installation creates a directory structure under `/usr/share/wef/`, where the content and necessary files are stored to easily access them. The structure it follows is this:
 
 ```
-/opt/wef/
+/usr/share/wef/
   cache/
   main/
       captures/
