@@ -33,7 +33,7 @@ airmon_check_kill=true
 create_graph=false
 ```
 
-`lang` is used to alternate between english and spanish by default, no need to especify `-s` parameter
+`lang` can be used to change between english and spanish
 
 `use_colors` can be used to disable colors on output
 

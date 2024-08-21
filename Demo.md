@@ -8,7 +8,7 @@ sudo wef -i wlan0
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/launch.png">
 
-Then I type "enable" to enable monitor mode which is required to perform all attacks
+Then we see the main panel with the different options and some information
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/wef-demo.png">
 
