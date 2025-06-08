@@ -5,6 +5,6 @@ sudo rm -rf /usr/share/wef \
     /usr/bin/wef
 ```
 
-This will remove the main script from path and will also remove all files and directories the script uses (under /usr/share/wef/).
+This will remove the main script from PATH, and the files and directories used by WEF
 
 

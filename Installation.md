@@ -1,10 +1,10 @@
 ## Compatiblity
 
-WEF has been officialy tested on a bunch of Linux distros and it should work on any of them. ***It does not work on WSL (Windows Subsystem for Linux) and has not been not tested on Mac OS!***. This tool is only developed for Linux
+WEF has been officialy tested on a bunch of Linux distros and it should work on almost any of them. **It does not work on WSL (Windows Subsystem for Linux) and has not been not tested on Mac OS!**. This tool is only developed and supported for Linux
 
-- Kali Linux
+- Kali Linux (recommended)
+- Arch Linux (recommended)
 - Parrot OS
-- Arch Linux
 - Manjaro
 - Ubuntu
 - Fedora
@@ -12,7 +12,7 @@ WEF has been officialy tested on a bunch of Linux distros and it should work on 
 
 ## How to install
 
-It is installed the very first time you execute the script:
+It is installed in your PATH the very first time you execute the script:
 
 > Run as root
 ```sh
@@ -21,7 +21,7 @@ cd WEF
 bash wef
 ```
 
-It creates the appropiate directories, copies the captive portal templates, copies wordlists used for cracking purposes and creates a valid config file (`/usr/share/wef/wef.cnf`)
+First of all, it creates the appropiate directories (under /usr/share/wef/), copies the captive portal templates, and creates a initial valid config file (`/usr/share/wef/wef.cnf`)
 
 <img src="https://raw.githubusercontent.com/D3Ext/WEF/main/images/installation.png">
 
@@ -33,15 +33,17 @@ The installation creates a directory structure under `/usr/share/wef/`, where th
 
 ```
 /usr/share/wef/
-  cache/
-  main/
-      captures/
-      captive-portals/
-      logs/
-      graphs/
-      wordlists/
+    wef
+    wef.cnf
+    oui.txt
+    output/
+    captive-portals/
+    reports/
+    graphs/
+    wordlists/
+    cache/
 ```
 
-Do not edit any file unless you know what you are exactly doing
+You should not edit any file unless you know what you are exactly doing
 
 
