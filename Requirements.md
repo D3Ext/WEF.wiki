@@ -22,6 +22,7 @@ The following basic requirements are needed for this tool in order to work:
 | jq | jq |
 | lspci | pciutils |
 | column | bsdmainutils/util-linux |
+| locate | plocate/mlocate/locate |
 | curl | curl |
 | ps | procps/procps-ng |
 
@@ -29,17 +30,17 @@ The following basic requirements are needed for this tool in order to work:
 
 > Using apt
 ```sh
-apt install iproute2 iw macchanger aircrack-ng mdk4 reaver xterm awk sed jq pciutils bsdmainutils curl procps
+apt install iproute2 iw macchanger aircrack-ng mdk4 reaver xterm awk sed jq pciutils plocate bsdmainutils curl procps
 ```
 
 > Using pacman
 ```sh
-pacman -S iproute2 iw macchanger aircrack-ng mdk4 reaver xterm awk sed jq pciutils util-linux curl procps-ng
+pacman -S iproute2 iw macchanger aircrack-ng mdk4 reaver xterm awk sed jq pciutils util-linux locate curl procps-ng
 ```
 
 > Using dnf
 ```sh
-dnf install iproute iw macchanger aircrack-ng reaver xterm gawk sed jq pciutils util-linux curl procps-ng
+dnf install iproute iw macchanger aircrack-ng reaver xterm gawk sed jq pciutils util-linux locate curl procps-ng
 ```
 
 ## Optional requirements

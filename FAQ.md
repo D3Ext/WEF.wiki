@@ -6,6 +6,22 @@ If you want to set up an Evil Twin attack with a custom site template (i.e. Goog
 
 WEF also is designed to work on a headless setup. To configure this you will need to set `airmon_check_kill` to `false` in the configuration file (`/usr/share/wef/wef.cnf`). This will prevent from executing `airmon check kill` when enabling monitor mode so that `wpa_supplicant` and `NetworkManager` processes are not killed in order to maintain the connection to the headless setup. Essentially, this will change how the attacks and scans are done. For example, the APs scan will not launch a new window and instead will launch airodump-ng in the background and keep refreshing the results on the terminal.
 
+## Docker
+
+To run WEF on Docker you will need to build and use the Dockerfile. Once the Dockerfile is on the current directory, it can be built using the following command:
+
+```sh
+docker build --tag 'wef' .
+```
+
+Then you run the container by sharing the network adapter:
+
+```sh
+docker run --rm -it --privileged --net=host wef
+```
+
+Afterwards, you should be able to use WEF.
+
 ## Working with 5 GHz
 
 As long as your network adapter supports 5 GHz, WEF is fully compatible with 2.4 GHz and 5 GHz. Once you select an attack to perform, the tool will scan the nearby APs based on your configuration file (`/usr/share/wef/wef.cnf`), especifically based on the `frequency_band` value which accepts as value `2.4` for 2.4 GHz, `5` for 5 GHz and `auto` to detect automatically the frequencies your network adapter supports (recommended).
