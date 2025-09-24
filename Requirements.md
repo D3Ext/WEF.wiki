@@ -21,26 +21,29 @@ The following basic requirements are needed for this tool in order to work:
 | sed | sed |
 | jq | jq |
 | lspci | pciutils |
+| lsusb | lsusb/usbutils |
+| ethtool | ethtool |
 | column | bsdmainutils/util-linux |
-| locate | plocate/mlocate/locate |
 | curl | curl |
 | ps | procps/procps-ng |
 
 </br>
 
+You can install this packages using the following commands, have in mind that some package names may be different depending on the distro you are using
+
 > Using apt
 ```sh
-apt install iproute2 iw macchanger aircrack-ng mdk4 reaver xterm awk sed jq pciutils plocate bsdmainutils curl procps
+apt install iproute2 iw macchanger aircrack-ng mdk4 reaver xterm gawk sed jq pciutils usbutils ethtool bsdmainutils curl procps
 ```
 
 > Using pacman
 ```sh
-pacman -S iproute2 iw macchanger aircrack-ng mdk4 reaver xterm awk sed jq pciutils util-linux locate curl procps-ng
+pacman -S iproute2 iw macchanger aircrack-ng mdk4 reaver xterm awk sed jq pciutils usbutils ethtool util-linux curl procps-ng
 ```
 
-> Using dnf
+> Using dnf (some packages may not be available)
 ```sh
-dnf install iproute iw macchanger aircrack-ng reaver xterm gawk sed jq pciutils util-linux locate curl procps-ng
+dnf install iproute iw macchanger aircrack-ng reaver xterm gawk sed jq pciutils lsusb ethtool util-linux curl procps-ng
 ```
 
 ## Optional requirements
@@ -70,12 +73,12 @@ The following optional requirements are needed to perform other attacks like Evi
 apt install john hashcat hcxtools hcxdumptool pixiewps hostapd hostapd-wpe dnsmasq lighttpd bettercap
 ```
 
-> Using pacman
+> Using pacman (some packages may not be available depending on your distro)
 ```sh
 pacman -S john hashcat hcxtools hcxdumptool pixiewps hostapd hostapd-wpe dnsmasq lighttpd bettercap
 ```
 
-> Using dnf
+> Using dnf (some packages may not be available)
 ```sh
 dnf install john hashcat hcxtools hcxdumptool pixiewps hostapd hostapd-wpe dnsmasq lighttpd bettercap
 ```

@@ -12,10 +12,10 @@ You can type **"help"** in order to display a panel with different commands and 
 
 The most common usage of the tool would be:
 1. Enable monitor mode (`enable` command if not already enabled automatically)
-2. Select attack (i.e. deauth)
+2. Select attack (i.e. wpa handshake attack)
 3. Select target and set attack parameters
 4. Launch attack and see results
-5. Crack handshake (optional)
+5. Crack handshake if captured (optional)
 
 ## How does it work?
 

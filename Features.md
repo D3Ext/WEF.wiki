@@ -5,14 +5,14 @@ Some of the most notable features of this tool are the following:
 * Compatibility with most Linux distros (Kali, Parrot, Arch, Ubuntu, Fedora...)
 * All attacks and operations are fully automatized
 * Attacks categories: WPA/WPA2, WPS, WEP, Rogue AP and WPA3
-* Malleable settings via config file (`/usr/share/wef/wef.cnf`)
+* Malleable settings via config file (`/root/.config/wef/wef.cfg`)
 * Enable/disable monitor mode automatically
 * MAC randomization (macchanger)
 * Show info about the network adapter
 * Headless mode supported (via configuration file)
 * 2.4 GHz and 5 GHz supported
 * Configurable timeout for attacks
-* Dynamic HTML reports based on the result of the attacks (stored under `/usr/share/wef/reports/`)
+* Dynamic HTML reports based on the result of the attacks
 * All temporal files are removed as well as changes are reverted on exit
 * Automated WPA/WPA2 and PMKID handshakes capture
 * Automated offline handshake cracking with multiple tools (aircrack, hashcat and JTR)
@@ -24,8 +24,7 @@ Some of the most notable features of this tool are the following:
     * Enterprise mode supported
     * MAC spoofing
     * Multiple languages available
-* Show the vendor of nearby access points and their clients
-* Change the regulatory domain of your network interface
+* Show the vendor of nearby access points
+* Change the regulatory domain of your network adapter
 * More general features
-
 
